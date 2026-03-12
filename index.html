@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trip Notes - Chia sẻ kỳ nghỉ của bạn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Create Trip Section -->
+      <section id="setup-section" class="glass-card">
+        <h1 class="gradient-text">Chào mừng đến với Trip Notes</h1>
+        <p style="color: var(--text-dim); margin-bottom: 2rem;">Bắt đầu chuyến đi mới của bạn để quản lý chi tiêu dễ dàng.</p>
+        <div class="form-group">
+          <input type="text" id="trip-name-input" placeholder="Tên chuyến đi (vd: Du lịch Đà Lạt 2024)" />
+          <button id="create-trip-btn">Tạo chuyến đi mới</button>
+        </div>
+        <div id="trip-list-container" class="hidden" style="margin-top: 2rem; border-top: 1px solid var(--glass-border); padding-top: 2rem;">
+          <h3 style="margin-bottom: 1rem;">Chuyến đi gần đây</h3>
+          <div id="home-trip-list">
+            <!-- Existing trips will be injected here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Main App Section -->
+      <section id="main-section" class="hidden">
+        <header class="glass-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h1 id="display-trip-name" class="gradient-text" style="margin-bottom: 0;">Tên chuyến đi</h1>
+            <button id="back-to-home" class="secondary" style="padding: 0.5rem 1rem;">🏠 Trang chủ</button>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-label">Tổng chi tiêu</span>
+              <span id="total-spent" class="stat-value">0đ</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Mỗi người</span>
+              <span id="per-person" class="stat-value">0đ</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Thành viên</span>
+              <span id="member-count" class="stat-value">0</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Members -->
+        <div class="glass-card">
+          <div class="section-title">
+            <h3>Thành viên</h3>
+            <button class="secondary" id="add-member-btn">+ Thêm</button>
+          </div>
+          <div id="member-list">
+            <!-- Members will be injected here with Edit/Delete buttons -->
+          </div>
+          <div id="add-member-form" class="hidden">
+            <h4 style="margin-bottom: 0.5rem;" id="member-form-title">Thành viên mới</h4>
+            <input type="text" id="member-name-input" placeholder="Tên thành viên" />
+            <div style="display: flex; gap: 0.5rem;">
+              <button id="confirm-add-member">Xác nhận</button>
+              <button class="secondary" id="cancel-add-member">Hủy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expenses (Now Groups) -->
+        <div class="glass-card">
+          <div class="section-title">
+            <h3>Các nhóm chi tiêu</h3>
+            <button class="secondary" id="add-expense-group-btn">+ Thêm nhóm chi</button>
+          </div>
+          <div id="expense-group-list">
+            <!-- Expense groups will be injected here -->
+          </div>
+          
+          <!-- Complex Grouped Expense Form -->
+          <div id="add-expense-group-form" class="hidden">
+            <h4 style="margin-bottom: 1rem;" id="expense-form-title">Nhóm chi mới</h4>
+            <input type="text" id="group-name-input" placeholder="Tên nhóm (vd: Đi đu đưa ở Park)" />
+            <select id="group-payer-select">
+              <option value="">Ai trả tiền?</option>
+            </select>
+            
+            <div id="expense-items-container" style="margin-bottom: 1rem;">
+              <div class="item-row" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <input type="text" class="item-desc" placeholder="Nội dung (vd: Vé cổng)" style="margin-bottom: 0;" />
+                <input type="text" class="item-amount" placeholder="Tiền" style="margin-bottom: 0;" />
+              </div>
+            </div>
+            
+            <button class="secondary" id="add-item-row-btn" style="width: 100%; margin-bottom: 1rem;">+ Thêm mục lẻ</button>
+            
+            <div style="display: flex; gap: 0.5rem;">
+              <button id="confirm-add-group">Xác nhận</button>
+              <button class="secondary" id="cancel-add-group">Hủy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="glass-card">
+          <div class="section-title">
+            <h3>Tổng kết quyết toán</h3>
+          </div>
+          <div id="settlement-list">
+            <!-- Settlements will be injected here -->
+          </div>
+        </div>
+
+        <button id="sync-btn" class="secondary" style="margin-bottom: 2rem;">🔄 Làm mới dữ liệu</button>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
