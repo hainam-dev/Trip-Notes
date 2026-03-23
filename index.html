@@ -75,12 +75,8 @@
             <h3>Các nhóm chi tiêu</h3>
             <button class="secondary" id="add-expense-group-btn">+ Thêm nhóm chi</button>
           </div>
-          <div id="expense-group-list">
-            <!-- Expense groups will be injected here -->
-          </div>
-          
           <!-- Complex Grouped Expense Form -->
-          <div id="add-expense-group-form" class="hidden">
+          <div id="add-expense-group-form" class="hidden" style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border);">
             <h4 style="margin-bottom: 1rem;" id="expense-form-title">Nhóm chi mới</h4>
             <input type="text" id="group-name-input" placeholder="Tên nhóm (vd: Đi đu đưa ở Park)" />
             <select id="group-payer-select">
@@ -88,9 +84,16 @@
             </select>
             
             <div id="expense-items-container" style="margin-bottom: 1rem;">
-              <div class="item-row" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
-                <input type="text" class="item-desc" placeholder="Nội dung (vd: Vé cổng)" style="margin-bottom: 0;" />
-                <input type="text" class="item-amount" placeholder="Tiền" style="margin-bottom: 0;" />
+              <div class="item-container" style="margin-bottom: 0.5rem;">
+                <div class="item-row">
+                  <input type="text" class="item-desc" placeholder="Nội dung (vd: Vé cổng)" />
+                  <input type="text" class="item-amount" placeholder="Tiền" />
+                  <label class="icon-btn bill-btn" title="Tải ảnh bill" style="padding: 0.4rem; cursor: pointer; display: flex; align-items: center; justify-content: center; margin: 0;">
+                    <input type="file" accept="image/*" class="item-bill" style="display: none;" />
+                    <span class="bill-icon">📎</span>
+                  </label>
+                </div>
+                <div class="ai-notice hidden" style="font-size: 0.8rem; color: var(--accent-blue); padding-left: 0.2rem; margin-top: 0.25rem;"></div>
               </div>
             </div>
             
@@ -100,6 +103,10 @@
               <button id="confirm-add-group">Xác nhận</button>
               <button class="secondary" id="cancel-add-group">Hủy</button>
             </div>
+          </div>
+
+          <div id="expense-group-list" class="custom-scrollbar" style="max-height: 420px; overflow-y: auto; padding-right: 0.5rem;">
+            <!-- Expense groups will be injected here -->
           </div>
         </div>
 
@@ -116,6 +123,12 @@
         <button id="sync-btn" class="secondary" style="margin-bottom: 2rem;">🔄 Làm mới dữ liệu</button>
       </section>
     </div>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="hidden" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.85); z-index: 9999; display: flex; justify-content: center; align-items: center; cursor: zoom-out;">
+      <img id="modal-image" src="" style="max-width: 90vw; max-height: 90vh; border-radius: 0.5rem; object-fit: contain; box-shadow: 0 10px 30px rgba(0,0,0,0.5);" />
+    </div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -44,6 +44,7 @@ export class TripManager {
       .from('expense_groups')
       .select('*')
       .eq('trip_id', tripId)
+      .order('created_at', { ascending: false })
 
     if (expensesError) throw expensesError
 
@@ -275,5 +276,14 @@ export class TripManager {
       this.expenses = parsed.expenses || []
     }
     return this
+  }
+
+  async uploadReceipt(file) {
+    if (!supabase) return null;
+    const fileName = `public/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g, '')}`
+    const { data, error } = await supabase.storage.from('receipts').upload(fileName, file)
+    if (error) throw error
+    const { data: publicData } = supabase.storage.from('receipts').getPublicUrl(data.path)
+    return publicData.publicUrl
   }
 }
