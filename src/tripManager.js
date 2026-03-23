@@ -151,6 +151,15 @@ export class TripManager {
   async updateExpenseGroup(id, name, payer_id, items) {
     const total_amount = items.reduce((sum, item) => sum + parseFloat(item.amount), 0)
     if (supabase) {
+      // Xóa file ảnh các mục lẻ bị user click ✕ (remove) khỏi lưới
+      const group = this.expenses.find(g => g.id === id)
+      if (group && group.items) {
+        const oldUrls = group.items.map(i => i.receipt_url).filter(Boolean)
+        const newUrls = items.map(i => i.receipt_url).filter(Boolean)
+        const urlsToDelete = oldUrls.filter(u => !newUrls.includes(u))
+        await this.deleteReceipts(urlsToDelete)
+      }
+
       const { data, error } = await supabase
         .from('expense_groups')
         .update({ name, payer_id, items, total_amount })
@@ -172,6 +181,12 @@ export class TripManager {
 
   async deleteExpenseGroup(id) {
     if (supabase) {
+      const group = this.expenses.find(g => g.id === id)
+      if (group && group.items) {
+        const urls = group.items.map(i => i.receipt_url).filter(Boolean)
+        await this.deleteReceipts(urls)
+      }
+
       const { error } = await supabase.from('expense_groups').delete().eq('id', id)
       if (error) throw error
       this.expenses = this.expenses.filter(e => e.id !== id)
@@ -285,5 +300,20 @@ export class TripManager {
     if (error) throw error
     const { data: publicData } = supabase.storage.from('receipts').getPublicUrl(data.path)
     return publicData.publicUrl
+  }
+
+  async deleteReceipts(urls) {
+    if (!supabase || !urls || urls.length === 0) return;
+    const filePaths = urls.map(url => {
+      // Tách lấy tên file từ public url
+      const parts = url.split('/');
+      const fileNameWithQuery = parts[parts.length - 1];
+      return fileNameWithQuery.split('?')[0]; 
+    }).filter(Boolean);
+
+    if (filePaths.length > 0) {
+      const { error } = await supabase.storage.from('receipts').remove(filePaths);
+      if (error) console.error("Error deleting receipts", error);
+    }
   }
 }

@@ -427,6 +427,7 @@ confirmAddGroup.onclick = async () => {
   if (!gName || !payerId) return alert('Nhập tên nhóm và chọn người trả')
 
   const items = []
+  const newlyUploadedUrls = []
   const originalConfirmText = confirmAddGroup.textContent;
   confirmAddGroup.disabled = true;
   confirmAddGroup.textContent = '⏳ Đang lưu...';
@@ -442,6 +443,7 @@ confirmAddGroup.onclick = async () => {
       if (fileInput && fileInput.files && fileInput.files.length > 0) {
         try {
           receipt_url = await tripManager.uploadReceipt(fileInput.files[0])
+          newlyUploadedUrls.push(receipt_url)
         } catch (e) {
           alert("Lỗi tải ảnh lên mạng: " + e.message + "\n\n(Hãy chắc chắn Bucket tên 'receipts' của bạn đã được cấu hình RLS cho phép Insert/Upload cho public)");
           throw e; // Dừng không lưu nhóm chi nữa nếu lỗi upload
@@ -466,6 +468,10 @@ confirmAddGroup.onclick = async () => {
     editingExpenseGroupId = null
     updateUI()
   } catch (err) {
+    if (newlyUploadedUrls.length > 0) {
+      tripManager.deleteReceipts(newlyUploadedUrls).catch(e => console.error("Rollback images error:", e));
+    }
+    if (err.message && err.message.includes("upload")) return; // Lỗi từ khối upload đã alert
     alert('Lỗi khi lưu nhóm chi')
   } finally {
     confirmAddGroup.disabled = false;
