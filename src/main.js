@@ -13,6 +13,7 @@ const mainSection = document.getElementById('main-section')
 const tripNameInput = document.getElementById('trip-name-input')
 const createTripBtn = document.getElementById('create-trip-btn')
 const backToHomeBtn = document.getElementById('back-to-home')
+const deleteTripBtn = document.getElementById('delete-trip-btn')
 const displayTripName = document.getElementById('display-trip-name')
 const memberList = document.getElementById('member-list')
 const expenseGroupList = document.getElementById('expense-group-list')
@@ -375,6 +376,24 @@ createTripBtn.onclick = async () => {
 }
 
 backToHomeBtn.onclick = () => window.location.href = window.location.pathname
+
+if (deleteTripBtn) {
+  deleteTripBtn.onclick = async () => {
+    if (confirm(`Bạn có chắc chắn muốn xóa chuyến đi "${tripManager.tripName}"? Hành động này sẽ xóa toàn bộ thành viên, chi phí và ảnh hóa đơn liên quan vĩnh viễn.`)) {
+      const originalText = deleteTripBtn.innerHTML
+      deleteTripBtn.disabled = true
+      deleteTripBtn.innerHTML = '⏳ Đang xóa...'
+      try {
+        await tripManager.deleteTrip(tripManager.tripId)
+        window.location.href = window.location.pathname
+      } catch (err) {
+        alert('Lỗi khi xóa chuyến đi: ' + err.message)
+        deleteTripBtn.disabled = false
+        deleteTripBtn.innerHTML = originalText
+      }
+    }
+  }
+}
 
 addMemberBtn.onclick = () => {
   editingMemberId = null

@@ -34,9 +34,12 @@
     <!-- Main App Section -->
     <section id="main-section" class="hidden">
       <header class="glass-card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap;">
           <h1 id="display-trip-name" class="gradient-text" style="margin-bottom: 0;">Tên chuyến đi</h1>
-          <button id="back-to-home" class="secondary" style="padding: 0.5rem 1rem;">🏠 Trang chủ</button>
+          <div style="display: flex; gap: 0.5rem;">
+            <button id="delete-trip-btn" class="secondary" style="padding: 0.5rem 1rem; border-color: rgba(236, 72, 153, 0.4); color: var(--accent-pink);">🗑️ Xóa chuyến đi</button>
+            <button id="back-to-home" class="secondary" style="padding: 0.5rem 1rem;">🏠 Trang chủ</button>
+          </div>
         </div>
         <div class="stats-grid">
           <div class="stat-item">

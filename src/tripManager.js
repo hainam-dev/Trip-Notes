@@ -70,6 +70,59 @@ export class TripManager {
     return data
   }
 
+  async deleteTrip(tripId) {
+    if (supabase) {
+      // 1. Lấy tất cả các nhóm chi tiêu để thu thập URL ảnh hóa đơn cần xóa
+      const { data: expenses, error: expensesError } = await supabase
+        .from('expense_groups')
+        .select('items')
+        .eq('trip_id', tripId)
+
+      if (!expensesError && expenses) {
+        const urls = []
+        expenses.forEach(group => {
+          if (group.items) {
+            group.items.forEach(item => {
+              if (item.receipt_url) urls.push(item.receipt_url)
+            })
+          }
+        })
+        if (urls.length > 0) {
+          await this.deleteReceipts(urls)
+        }
+      }
+
+      // 2. Xóa bản ghi chuyến đi (Cascade xóa members và expense_groups)
+      const { error } = await supabase
+        .from('trips')
+        .delete()
+        .eq('id', tripId)
+
+      if (error) throw error
+
+      if (this.tripId === tripId) {
+        this.tripId = null
+        this.tripName = ''
+        this.members = []
+        this.expenses = []
+      }
+    } else {
+      // Hỗ trợ chế độ Local fallback
+      localStorage.removeItem(`trip-data-${tripId}`)
+
+      const history = this.getLocalHistory()
+      const updatedHistory = history.filter(t => t.id !== tripId)
+      localStorage.setItem('trip-history', JSON.stringify(updatedHistory))
+
+      if (this.tripId === tripId) {
+        this.tripId = null
+        this.tripName = ''
+        this.members = []
+        this.expenses = []
+      }
+    }
+  }
+
   async addMember(name) {
     if (!supabase) return this.addLocalMember(name)
 
